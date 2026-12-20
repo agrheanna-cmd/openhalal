@@ -1,5 +1,5 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "about": "Ingredient rules for halal screening. Patterns are matched against text that was lower-cased and stripped of accents (see normalize in each implementation). A rule never says a product is halal: only a certification label can.",
   "levels": {
     "haram": "Forbidden ingredient found.",
@@ -15,6 +15,15 @@
         "fr": "Gélatine de porc : interdite pour la grande majorité des savants et des certificateurs halal (une minorité, comme le séminaire de l’IOMS en 1995, l’a acceptée au nom de la transformation chimique).",
         "so": "Jelatiinka doofaarka: waa xaaraan sida ugu badan culimada iyo hay'adaha shahaadada xalaalka (qayb yar, sida shirkii IOMS ee 1995, waxay aqbaleen iyagoo ku salaynaya isbeddelka kiimikaad).",
         "ps": "د خوګ جیلاتین: د ډېرو پوهانو او حلال سندونو ورکوونکو له نظره حرام دی (لږ شمېر، لکه د 1995 IOMS سیمینار، د کیمیايي بدلون له امله یې منلی)."
+      }
+    },
+    {
+      "id": "pork-collagen-casing",
+      "level": "haram",
+      "pattern": "\\b(?:pork|porcine|pig|swine) collagen casings?\\b|\\bcollagen casings? (?:made from )?(?:pork|porcine|pig)\\b",
+      "explanation": {
+        "en": "Pork collagen casing: forbidden.",
+        "fr": "Boyau de collagene de porc : interdit."
       }
     },
     {
@@ -86,10 +95,10 @@
     {
       "id": "pork-fr-it",
       "level": "haram",
-      "pattern": "(?<![a-z0-9_])(?:andouill(?:e|ette)s?(?! (?:de |d')(?:boeuf|volaille|dinde|poulet|veau|agneau|canard|mouton))|rosettes? de lyon|grattons?(?! (?:de |d')(?:oie|canard|volaille|dinde|poulet))|rillons|lonz(?:a|e|ino|ini)(?! (?:di |de )?(?:manzo|tacchino|pollo|cavallo|bovino))|salamin[oi]|ciauscol[oi]|cacciatorin[oi]|sugna|ventricin[ae])(?![a-z])",
+      "pattern": "(?<![a-z0-9_])(?:andouill(?:e|ette)s?(?! (?:de |d')(?:boeuf|volaille|dinde|poulet|veau|agneau|canard|mouton))|rosettes? de lyon|grattons?(?! (?:de |d')(?:oie|canard|volaille|dinde|poulet))|rillons|lonz(?:a|e|ino|ini)(?! (?:di |de )?(?:manzo|tacchino|pollo|cavallo|bovino))|salamin[oi]|ciauscol[oi]|cacciatorin[oi]|ciccioli(?! (?:d'|di |de )?(?:oca|oche))|cicciolata|sugna|ventricin[ae])(?![a-z])",
       "explanation": {
-        "en": "Pork charcuterie (andouille, rosette de Lyon, grattons, rillons, lonza, salamino, ciauscolo, cacciatorini, ventricina, sugna = lard): forbidden.",
-        "fr": "Charcuterie de porc (andouille, rosette de Lyon, grattons, rillons, lonza, salamino, ciauscolo, cacciatorini, ventricina, sugna = saindoux) : interdite.",
+        "en": "Pork charcuterie (andouille, rosette de Lyon, grattons, rillons, lonza, salamino, ciauscolo, cacciatorini, ventricina, ciccioli = pork cracklings, sugna = lard): forbidden.",
+        "fr": "Charcuterie de porc (andouille, rosette de Lyon, grattons, rillons, lonza, salamino, ciauscolo, cacciatorini, ventricina, ciccioli = grattons de porc, sugna = saindoux) : interdite.",
         "so": "Hilib ama baruur doofaar.",
         "ps": "د خوګ غوښه یا غوړ."
       }
@@ -156,6 +165,46 @@
         "fr": "Gélatine de porc : interdite pour la grande majorité des savants et des certificateurs halal (une minorité, comme le séminaire de l’IOMS en 1995, l’a acceptée au nom de la transformation chimique).",
         "so": "Jelatiinka doofaarka: waa xaaraan sida ugu badan culimada iyo hay'adaha shahaadada xalaalka (qayb yar, sida shirkii IOMS ee 1995, waxay aqbaleen iyagoo ku salaynaya isbeddelka kiimikaad).",
         "ps": "د خوګ جیلاتین: د ډېرو پوهانو او حلال سندونو ورکوونکو له نظره حرام دی (لږ شمېر، لکه د 1995 IOMS سیمینار، د کیمیايي بدلون له امله یې منلی)."
+      }
+    },
+    {
+      "id": "pork-bn",
+      "level": "haram",
+      "pattern": "শূকরের মাংস|শুয়োরের মাংস|শূকরের চর্বি|শুয়োরের চর্বি|লার্ড|শূকর(?!ের(?: মাংসের?)? ?জেলাটিন| ?জেলাটিন)|শুয়োর(?!ের(?: মাংসের?)? ?জেলাটিন| ?জেলাটিন)",
+      "explanation": {
+        "en": "Pork meat or fat.",
+        "bn": "শূকরের মাংস বা চর্বি।"
+      }
+    },
+    {
+      "id": "pork-gelatin-bn",
+      "level": "haram",
+      "pattern": "(?:শূকর|শুয়োর)(?:ের)?(?: মাংসের?)? ?জেলাটিন|জেলাটিন (?:শূকর|শুয়োর)(?:ের)?",
+      "explanation": {
+        "en": "Pork gelatin: forbidden for the large majority of scholars and halal certifiers.",
+        "bn": "শূকরের জেলাটিন: অধিকাংশ আলেম ও হালাল সনদদাতা প্রতিষ্ঠানের মতে হারাম।"
+      }
+    },
+    {
+      "id": "pork-hi",
+      "level": "haram",
+      "pattern": "सूअर का मांस|सुअर का मांस|सूअर की चरबी|सुअर की चरबी|सूअर की चर्बी|सुअर की चर्बी|पोर्क|(?:सूअर|सुअर)(?! का जिलेटिन| की जिलेटिन| जिलेटिन| का जिलेटीन| जिलेटीन)|(?<![\\u0900-\\u0963\\u0971-\\u097F])(?:बेकन|लार्ड|हैम)(?![\\u0900-\\u0963\\u0971-\\u097F])",
+      "explanation": {
+        "en": "Pork meat or fat.",
+        "fr": "Viande ou graisse de porc.",
+        "so": "Hilib ama baruur doofaar.",
+        "hi": "सूअर का मांस या चर्बी।"
+      }
+    },
+    {
+      "id": "pork-gelatin-hi",
+      "level": "haram",
+      "pattern": "(?:सूअर|सुअर)(?: का| की)? जिलेट[िी]न|जिलेट[िी]न (?:सूअर|सुअर)",
+      "explanation": {
+        "en": "Pork gelatin: forbidden for the large majority of scholars and halal certifiers.",
+        "fr": "Gélatine de porc : interdite pour la grande majorité des savants et des certificateurs halal.",
+        "so": "Jelatiin doofaar: xaaraan ayay u tahay inta badan culimada iyo shahaado-bixiyayaasha xalaasha.",
+        "hi": "सूअर का जिलेटिन: अधिकांश विद्वानों और हलाल प्रमाणन संस्थाओं के अनुसार हराम।"
       }
     },
     {
@@ -232,7 +281,7 @@
     {
       "id": "alcoholic-drink",
       "level": "haram",
-      "pattern": "(?<![a-z0-9_])(?=[a-z])(?:[a-z]+(?<!sch)wein|[a-z]*wein(?:sauce|sosse|creme|gelee|schaum)|weinbrand[a-z]*|kirschwein|kirschwasser|[a-z]{3,}(?<!bar)(?<!malz)(?<!ingwer)(?<!gember)bier|[a-z]*bier(?:teig|sauce|sosse|senf)|vins?|wines?|wein|wijn|[a-z]+wijn|sarap|vino|vinho|wino|bieres?|beers?|bier|bira|cerveza|cerveja|birra|piwo|piwa|pivo|rhums?|rums?|ron(?!')|rum(?:rosinen|topf|kugeln?|truffel|trueffel|kirschen)|whisky|whiskey|whiskies|viski|vodka|votka|wodka|cognac|conac|konyak|armagnac|calvados|kirsch(?!-)|liqueurs?|[a-z]*likoe?re?s?|likeur|licor|licores|liquore|liquori|brandy|brandies|branntwein|brandewijn|jenever|genever|porto|marsala|sherry|jerez|sake|(?<!de )champagne|sekt|cidre|sidra|hard cider|perry(?! pears?)|moscato d'asti|arrack|bia(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|ruou(?: vang)?|spiritueux|spirits|spirit drinks?|(?:grain|neutral|cane|rice) spirits?|grand[- ]marnier|amaretto|eaux?[- ]de[- ]vie|raki|rakia|khamr[io][a-z]*|tequila|mezcal|pisco|aguardiente|aguardente|orujo|cachaca|grappa|alchermes|limoncello|sambuca|pastis|ouzo|absinthe?|vermouth|vermut|wermut|prosecco|spumante|cava|lambrusco|cointreau|baileys|kahlua|tia maria|drambuie|frangelico|disaronno|advocaat|schnapp?s|obstbrand|obstler|creme de (?:cassis|menthe|cacao)|marc de (?:bourgogne|champagne|provence|savoie|alsace|gewurztraminer)|lager|stout(?! oats?)|guinness|(?:pale|brown|amber|golden|blonde|dark|red|mild|cask|real|scotch|strong|india pale) ales?|mirin|shaoxing|huangjiu|baijiu|soju|shochu|makgeolli|(?<!vanilla )(?<!vanille )(?<!vaniglia )(?<!vainilla )bourbon(?: whiske?y|(?=\\s*(?:[,;.:%]|\\d|$|\\(\\s*\\d)))|gin(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|(?:dry|london|sloe) gin|port(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|(?:ruby|tawny|vintage) port|port wines?|rom(?=\\s*\\(\\s*%?\\s*\\d)|(?<!ginger )(?<!root )ale(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|(?<!ginger )(?<!root )ale(?= (?:batter|bread|gravy|pie|sauce|marinade|chutney|mustard)\\b)|champagner|[a-z]*(?<!sch)weine|[a-z]*wein(?:reduktion|jus|kraut|birnen?|marinade|sud)|(?:himbeer|kirsch|williams|zwetschgen|zwetschken|obst|birnen|enzian|schlehen|quitten|mirabellen)geist|(?:kirsch|zwetschgen|zwetschken|himbeer)wasser[a-z]*|[a-z]*schnapp?s[a-z]*|(?:birnen|korn|zwetschgen|kirsch|obst|apfel|trester|williams|himbeer|mirabellen|quitten)brand(?:e?s|wein)?|arr?ak|federweisser|[a-z]*bier(?:beslag|saus|deeg)|bieren|[a-z]*wijn(?:saus|en)|[a-z]*likeur|[a-z]*likoe?r[a-z]*|liker|[a-z]*jenever|rum(?:topf[a-z]*|verschnitt|butter|fruchte|rozijnen)|cognac[a-z]*|vinos|vini|vinhos|cervezas|cervejas|birre|spumanti|lagers|stouts|sherries|whiskeys|vodkas|tequilas|sakes|madeira(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|madeira ?wein|madere|xeres|triple sec|curacao(?!\\s*(?:syrup|sirop|sirup|orange|peel|ecorce|zeste|schale))|bailey's|liquer|liquor[- ]filled|malt liquors?|(?<!cocoa )(?<!chocolate )(?<!cacao )(?<!kakao )(?<!\\()liquors?(?=\\s*\\(\\s*\\d)|brandied|pimm'?s|jagermeister|campari(?![- ]?toma)|aperol|amarula|(?:merlot|riesling|pinot noir|pinot grigio|shiraz|chardonnay|cabernet sauvignon|sauvignon blanc|amarone|moscato|pedro ximenez)(?!\\s*(?:wine |grape )?(?:vinegar|vinaigre|essig|azijn|vinagre|aceto|grapes?|raisins?|trauben?|druiven|uvas?|must|seeds?))|cremant|pineau|pommeau|hydromel|mead(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|sangria|tinto de verano|(?:gelee|sorbet|sauce|truffes?|ganache|creme) (?:de |au |a la )champagne|porter(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|porter (?:ale|beer|stout)|ipa(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|pilsner|pilsener|hefeweizen|kriek|lambic|gueuze|hard (?:apple |pear |iced |lemon |cherry |peach |black )?(?:ciders?|lemonade|teas?|kombucha|ginger ale|sodas?|punch)|flavou?red malt beverages?|alcool de (?:poire|framboise|prune|mirabelle|cerise|kirsch|fruits?|pomme|coing|myrtille|genievre|grain|riz)|romlu|rom(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|sarab(?:i|li)|sampanya|wina|likier[a-z]*|nalewk[a-z]*|koniak[a-z]*|slivovic[a-z]*|sljivovic[a-z]*|palinka|vorosbor|lichior|tuica|(?:rod|hvid|hvit|vit|rose|port|hed|glogg)vin|akvavit|aquavit|[a-z]*viini|olut|rommi|likoori|angciu|ang ciu|tuak|shao ?hsing|hua ?(?:tiao|diao)(?: chiew| jiu)?|mei kuei lu(?: chiew)?|mijiu|kaoliang|awamori|umeshu|makkoli|cheongju|ryorishu|laojiu)(?![a-z])|와인|맛술|(?<![가-힣])(?:요리용|증류식|희석식)?(?:청주|소주)(?![가-힣])|맥주(?! ?효모)|미림|(?<![가-힣])(?:다크|화이트|골드)?럼(?:주|레이즌)?(?![가-힣])|(?<![가-힣])(?:정종|탁주|약주|양주)(?![가-힣])|동동주|매실주|복분자주|과실주|고량주|코냑|꼬냑|데킬라|백세주|(?<![а-яё])(?:вин[оаеу]|пив[оа]|водк[аиуе]|коньяк[а-яё]*|ром|ромов[а-яё]*|джин|виски|бренди|лик[её]р[а-яё]*|шампанск[а-яё]*|херес|портвейн[а-яё]*|текила|ракия|кагор|медовух[аи])(?![а-яё])|(?<![α-ω])(?:κρασι|οινο[ςυ]?|μπυρ[αες]|ουζο|τσιπουρο|ρακ[ηι]|κονιακ|λικερ|ουισκι|βοτκα|σαμπανια|ρετσινα)(?![α-ω])|포도주|브랜디|위스키|막걸리|리큐르|사케|보드카|샴페인|요리술",
+      "pattern": "(?<![a-z0-9_])(?=[a-z])(?:[a-z]+(?<!sch)wein|[a-z]*wein(?:sauce|sosse|creme|gelee|schaum)|weinbrand[a-z]*|kirschwein|kirschwasser|[a-z]{3,}(?<!bar)(?<!malz)(?<!ingwer)(?<!gember)bier|[a-z]*bier(?:teig|sauce|sosse|senf)|vins?|wines?|wein|wijn|[a-z]+wijn|wijn(?!azijn|steen|zuur|stok|blad|ruit|gaard|bes|druif|druiven)[a-z]+|sarap|vino|vinho|wino|bieres?|beers?|bier|bira|cerveza|cerveja|birra|piwo|piwa|pivo|rhums?|rums?|ron(?!')|rum(?:rosinen|topf|kugeln?|truffel|trueffel|kirschen)|whisky|whiskey|whiskies|viski|vodka|votka|wodka|cognac|conac|konyak|armagnac|calvados|kirsch(?!-)|liqueurs?|[a-z]*likoe?re?s?|likeur|licor|licores|liquore|liquori|brandy|brandies|branntwein|brandewijn|jenever|genever|porto|marsala|sherry|jerez|sake|(?<!de )champagne|sekt|cidre|sidra|hard cider|perry(?! pears?)|moscato d'asti|arrack|bia(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|ruou(?: vang)?|spiritueux|spirits|spirit drinks?|(?:grain|neutral|cane|rice) spirits?|grand[- ]marnier|amaretto|eaux?[- ]de[- ]vie|raki|rakia|khamr[io][a-z]*|tequila|mezcal|pisco|aguardiente|aguardente|orujo|cachaca|grappa|alchermes|limoncello|sambuca|pastis|ouzo|absinthe?|vermouth|vermut|wermut|prosecco|spumante|cava|lambrusco|cointreau|baileys|kahlua|tia maria|drambuie|frangelico|disaronno|advocaat|schnapp?s|obstbrand|obstler|creme de (?:cassis|menthe|cacao)|marc de (?:bourgogne|champagne|provence|savoie|alsace|gewurztraminer)|lager|stout(?! oats?)|guinness|(?:pale|brown|amber|golden|blonde|dark|red|mild|cask|real|scotch|strong|india pale) ales?|mirin|shaoxing|huangjiu|baijiu|soju|shochu|makgeolli|(?<!vanilla )(?<!vanille )(?<!vaniglia )(?<!vainilla )bourbon(?: whiske?y|(?=\\s*(?:[,;.:%]|\\d|$|\\(\\s*\\d)))|gin(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|(?:dry|london|sloe) gin|port(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|(?:ruby|tawny|vintage) port|port wines?|rom(?=\\s*\\(\\s*%?\\s*\\d)|(?<!ginger )(?<!root )ale(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|(?<!ginger )(?<!root )ale(?= (?:batter|bread|gravy|pie|sauce|marinade|chutney|mustard)\\b)|champagner|[a-z]*(?<!sch)weine|[a-z]*wein(?:reduktion|jus|kraut|birnen?|marinade|sud)|(?:himbeer|kirsch|williams|zwetschgen|zwetschken|obst|birnen|enzian|schlehen|quitten|mirabellen)geist|(?:kirsch|zwetschgen|zwetschken|himbeer)wasser[a-z]*|[a-z]*schnapp?s[a-z]*|(?:birnen|korn|zwetschgen|kirsch|obst|apfel|trester|williams|himbeer|mirabellen|quitten)brand(?:e?s|wein)?|arr?ak|federweisser|[a-z]*bier(?:beslag|saus|deeg)|bieren|[a-z]*wijn(?:saus|en)|[a-z]*likeur|[a-z]*likoe?r[a-z]*|liker|[a-z]*jenever|rum(?:topf[a-z]*|verschnitt|butter|fruchte|rozijnen)|cognac[a-z]*|vinos|vini|vinhos|cervezas|cervejas|birre|spumanti|lagers|stouts|sherries|whiskeys|vodkas|tequilas|sakes|madeira(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|madeira ?wein|madere|xeres|triple sec|curacao(?!\\s*(?:syrup|sirop|sirup|orange|peel|ecorce|zeste|schale))|bailey's|liquer|liquor[- ]filled|malt liquors?|(?<!cocoa )(?<!chocolate )(?<!cacao )(?<!kakao )(?<!\\()liquors?(?=\\s*\\(\\s*\\d)|brandied|pimm'?s|jagermeister|campari(?![- ]?toma)|aperol|amarula|(?:merlot|riesling|pinot noir|pinot grigio|shiraz|chardonnay|cabernet sauvignon|sauvignon blanc|amarone|moscato|pedro ximenez)(?!\\s*(?:wine |grape )?(?:vinegar|vinaigre|essig|azijn|vinagre|aceto|grapes?|raisins?|trauben?|druiven|uvas?|must|seeds?))|cremant|pineau|pommeau|hydromel|mead(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|sangria|tinto de verano|(?:gelee|sorbet|sauce|truffes?|ganache|creme) (?:de |au |a la )champagne|porter(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|porter (?:ale|beer|stout)|ipa(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|pilsner|pilsener|hefeweizen|kriek|lambic|gueuze|hard (?:apple |pear |iced |lemon |cherry |peach |black )?(?:ciders?|lemonade|teas?|kombucha|ginger ale|sodas?|punch)|flavou?red malt beverages?|alcool de (?:poire|framboise|prune|mirabelle|cerise|kirsch|fruits?|pomme|coing|myrtille|genievre|grain|riz)|alcools? (?:ethylique )?(?:d[' ]origine )?(?:viticoles?|vitivini(?:col|qu)es?|vini(?:col|qu)es?)|romlu|rom(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|sarab(?:i|li)|sampanya|wina|likier[a-z]*|nalewk[a-z]*|koniak[a-z]*|slivovic[a-z]*|sljivovic[a-z]*|palinka|vorosbor|lichior|tuica|(?:rod|hvid|hvit|vit|rose|port|hed|glogg)vin|akvavit|aquavit|[a-z]*viini|olut|rommi|likoori|angciu|ang ciu|tuak|shao ?hsing|hua ?(?:tiao|diao)(?: chiew| jiu)?|mei kuei lu(?: chiew)?|mijiu|kaoliang|awamori|umeshu|makkoli|cheongju|ryorishu|laojiu)(?![a-z])|와인|맛술|(?<![가-힣])(?:요리용|증류식|희석식)?(?:청주|소주)(?![가-힣])|맥주(?! ?효모)|미림|(?<![가-힣])(?:다크|화이트|골드)?럼(?:주|레이즌)?(?![가-힣])|(?<![가-힣])(?:정종|탁주|약주|양주)(?![가-힣])|동동주|매실주|복분자주|과실주|고량주|코냑|꼬냑|데킬라|백세주|(?<![а-яё])(?:вин[оаеу]|пив[оа]|водк[аиуе]|коньяк[а-яё]*|ром|ромов[а-яё]*|джин|виски|бренди|лик[её]р[а-яё]*|шампанск[а-яё]*|херес|портвейн[а-яё]*|текила|ракия|кагор|медовух[аи])(?![а-яё])|(?<![α-ω])(?:κρασι|οινο[ςυ]?|μπυρ[αες]|ουζο|τσιπουρο|ρακ[ηι]|κονιακ|λικερ|ουισκι|βοτκα|σαμπανια|ρετσινα)(?![α-ω])|포도주|브랜디|위스키|막걸리|리큐르|사케|보드카|샴페인|요리술|(?<!\\ben )\\bginebra\\b|(?<!\\ben )\\boporto\\b(?!\\s*,\\s*portugal\\b)",
       "explanation": {
         "en": "Contains an alcoholic drink (wine, beer, spirits…) used as an ingredient: forbidden by consensus.",
         "fr": "Contient une boisson alcoolisée (vin, bière, alcool fort…) utilisée comme ingrédient : interdit par consensus.",
@@ -243,7 +292,7 @@
     {
       "id": "alcoholic-drink-de",
       "level": "haram",
-      "pattern": "(?<![a-z0-9_])(?:pils(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|(?:[a-z]+malz|malz|ingwer|gember)bier(?![a-z])|weinsprit[a-z]*)",
+      "pattern": "(?<![a-z0-9_])(?:pils(?=\\s*(?:[,;.:)(\\[%]|\\d|$))|(?:[a-z]+malz|malz|ingwer|gember)bier(?![a-z])|weinsprit[a-z]*|(?=[a-z]*(?: ?[-‐–—] ?| {1,2})?(?:edel[- ]?)?(?:br|geist))(?:(?:[a-z]*(?:birn(?:en?)?|kirsch(?:en)?|pflaumen|obst|apfel|aepfel|weichsel|trester|quitten|mirabellen|marillen|aprikosen|zwetsch[gk]?en|kriecherl|ringlotten|dirndl|kletzen|quetschen|zibarten|sanddorn|ebereschen|bananen|dattel|treber|schlehen|enzian|holunder|holler|hagebutten|wacholder|zirben|ribisel|pfirsich|feigen|ingwer|orangen|zitronen|rhabarber|topinambur|mispel|speierling|frucht|korn|getreide|weizen|roggen|kartoffel|trauben|hefe|wein|bier|(?<!ge)nuss)|[a-z]+beer(?:en)?)(?: ?[-‐–—] ?| {1,2})(?:edel[- ]?)?br(?:and(?:e?s|en?|wein|fullung|fuellung|pralinen?|truffel|trueffel|kugeln?|bohnen|creme)?|aenden?|anntwein(?:en?)?)(?![a-z])(?![- ]essig)|[a-z]*(?:birn(?:en?)?|kirsch(?:en)?|pflaumen|beer(?:en)?|obst|apfel|aepfel|williams|weichsel|trester|quitten|mirabellen|marillen|aprikosen|zwetsch[gk]?en|kriecherl|ringlotten|dirndl|kletzen|quetschen|zibarten|sanddorn|ebereschen|bananen|dattel|treber|schlehen|enzian|holunder|holler|hagebutten|wacholder|zirben|ribisel|pfirsich|feigen|ingwer|orangen|zitronen|rhabarber|topinambur|mispel|speierling|frucht|(?<!ge)nuss)[- ]?geist(?:e?s|e|fullung|fuellung|pralinen?|truffel|trueffel|kugeln?|bohnen|creme)?(?![a-z])|(?:[a-z]*(?:birn(?:en?)?|kirsch(?:en)?|pflaumen|beer(?:en)?|obst|apfel|aepfel|williams|weichsel|trester|quitten|mirabellen|marillen|aprikosen|zwetsch[gk]?en|kriecherl|ringlotten|dirndl|kletzen|quetschen|zibarten|sanddorn|ebereschen|bananen|dattel|treber|schlehen|enzian|holunder|holler|hagebutten|wacholder|zirben|ribisel|pfirsich|feigen|ingwer|orangen|zitronen|rhabarber|topinambur|mispel|speierling|frucht|korn|getreide|weizen|roggen|kartoffel|trauben|hefe|wein|bier|(?<!ge)nuss)(?:edel|fein)?|edel|fein)br(?:and(?:e?s|en?|wein|fullung|fuellung|pralinen?|truffel|trueffel|kugeln?|bohnen|creme)?|aenden?|anntwein(?:en?)?)(?![a-z])(?![- ]essig))|(?:weizen|getreide|korn|obst|wein|kartoffel|agrar)(?:fein)?(?:destillat|brand)(?![a-z])|(?<!vollen )(?<!ganzen )(?<!vollem )(?<!ganzem )(?<!dem )(?<!vom )weizenkorn(?![a-z])|doppelkorn(?![a-z])|(?:edel|williams[- ]christ)(?: ?[-‐–—] ?| {1,2})br(?:and(?:e?s|en?)?|aenden?)(?![a-z])(?![- ]essig)|williams ?[-‐–—] ?(?:edel)?br(?:and(?:e?s|en?)?|aenden?)(?![a-z])(?![- ]essig)|[a-z]*spirituosen?(?![a-z])(?![- ]essig)|(?:inlae?nder|jamaika|jamaica|ue?bersee)rum(?:verschnitt)?(?![a-z])|(?:kirschen|chriesi|mirabellen|zwetschen|quetschen|williamsbirnen|pflumli|zibarten)wasser(?![a-z])|sliwowitz|slibowitz|slivovitz)",
       "explanation": {
         "en": "Contains an alcoholic drink (wine, beer, spirits…) used as an ingredient: forbidden by consensus.",
         "fr": "Contient une boisson alcoolisée (vin, bière, alcool fort…) utilisée comme ingrédient : interdit par consensus.",
@@ -359,6 +408,26 @@
       }
     },
     {
+      "id": "alcoholic-drink-bn",
+      "level": "haram",
+      "pattern": "(?<![ঀ-৿])মদ(?:্য)?(?:ের)?(?![ঀ-৿])",
+      "explanation": {
+        "en": "Contains an intoxicating alcoholic drink: forbidden by consensus.",
+        "bn": "মদ বা নেশাজাতীয় পানীয়: খাদ্য উপাদান হিসেবে হারাম।"
+      }
+    },
+    {
+      "id": "alcoholic-drink-hi",
+      "level": "haram",
+      "pattern": "शराब|मदिरा|(?<![\\u0900-\\u0963\\u0971-\\u097F])(?:वाइन|रम|बीयर|बियर)(?![\\u0900-\\u0963\\u0971-\\u097F])",
+      "explanation": {
+        "en": "Contains an alcoholic drink (wine, beer, spirits…) used as an ingredient: forbidden by consensus.",
+        "fr": "Contient une boisson alcoolisée (vin, bière, alcool fort…) utilisée comme ingrédient : interdit par consensus.",
+        "so": "Waxaa ku jira cabitaan khamri ah (khamri, biir, aalkolo adag…) oo loo isticmaalay maaddo: waa xaaraan iyadoo la isku raacsan yahay.",
+        "hi": "शराब (मदिरा) एक घटक के रूप में है: सर्वसम्मति से हराम।"
+      }
+    },
+    {
       "id": "alcohol-ar",
       "level": "doubtful",
       "pattern": "كحول|الکل|[إا]يثانول",
@@ -388,6 +457,26 @@
         "en": "Contains alcohol (ethanol) of unstated origin. Check the source.",
         "fr": "Contient de l’alcool (éthanol) d’origine non précisée. Vérifiez l’origine.",
         "ml": "ഉറവിടം വ്യക്തമാക്കാത്ത ആൽക്കഹോൾ (എഥനോൾ) അടങ്ങിയിരിക്കുന്നു. ഉറവിടം പരിശോധിക്കുക."
+      }
+    },
+    {
+      "id": "alcohol-bn",
+      "level": "doubtful",
+      "pattern": "অ্যালকোহল",
+      "explanation": {
+        "en": "Contains alcohol (ethanol) of unstated origin. Check the source.",
+        "bn": "অজানা উৎসের অ্যালকোহল (ইথানল) রয়েছে। উৎস যাচাই করুন।"
+      }
+    },
+    {
+      "id": "alcohol-hi",
+      "level": "doubtful",
+      "pattern": "अल्कोहल|इथेनॉल|एथेनॉल",
+      "explanation": {
+        "en": "Contains alcohol (ethanol) of unstated origin. Check the source.",
+        "fr": "Contient de l’alcool (éthanol) d’origine non précisée. Vérifiez l’origine.",
+        "so": "Waxaa ku jira aalkolo (ethanol) aan laga sheegin halka uu ka yimid. Hubi isha.",
+        "hi": "अज्ञात स्रोत का अल्कोहल (इथेनॉल) है। स्रोत की जाँच करें।"
       }
     },
     {
@@ -426,13 +515,25 @@
     {
       "id": "gelatin",
       "level": "doubtful",
-      "pattern": "gelatine[a-z]*|\\bgelatin[ae]?\\b|\\b(?:jelatin[a-z]*|j[ae]latiin|zelatyn[a-z]*|liivate[a-z]*|liivatte[a-z]*|kollagen[a-z]*|collagen[a-z]*|colageno|kolajen[a-z]*|(?:e|ins(?: no\\.?)?)[ .\\-–]{0,2}441|gelling agents?\\s?:?\\s?441)\\b|(?<![a-zа-яё])е[ .\\-–]{0,2}441\\b|(?:(?<=\\()|(?<=, )|(?<=,))441(?=\\s*[,)])|جيلاتين|ژلاتین|ژلاتين|(?<![а-яё])желатин[а-яё]*|(?<![α-ω])ζελατιν[α-ω]*|ゼラチン|젤라틴|جیلاتین|\\bj[ae]laa?tiin(?:ka|ku)?\\b|(?<![a-z])[a-z]*(?<!kala)(?<!kalan)liivat+e[a-z]*|ജെലാറ്റി(?:ൻ|ന്‍|ന്)",
+      "pattern": "gelatine[a-z]*|\\b(?:gelatin[ae]?|grenetina)\\b|\\b(?:jelatin[a-z]*|j[ae]latiin|zelatyn[a-z]*|liivate[a-z]*|liivatte[a-z]*|(?:e|ins(?: no\\.?)?)[ .\\-–]{0,2}441|gelling agents?\\s?:?\\s?441)\\b|(?<![a-zа-яё])е[ .\\-–]{0,2}441\\b|(?:(?<=\\()|(?<=, )|(?<=,))441(?=\\s*[,)])|جيلاتين|ژلاتین|ژلاتين|(?<![а-яё])желатин[а-яё]*|(?<![α-ω])ζελατιν[α-ω]*|ゼラチン|젤라틴|جیلاتین|\\bj[ae]laa?tiin(?:ka|ku)?\\b|(?<![a-z])[a-z]*(?<!kala)(?<!kalan)liivat+e[a-z]*|জেলাটিন|जिलेट[िी]न|ജെലാറ്റി(?:ൻ|ന്‍|ന്)",
       "explanation": {
         "en": "Gelatin of unstated origin: often pork in Europe, unless it says halal beef or fish.",
         "fr": "Gélatine d’origine non précisée : souvent de porc en Europe, sauf mention bœuf halal ou poisson.",
         "so": "Jelatiin aan laga sheegin halka uu ka yimid: inta badan waa doofaar Yurub, haddii aan la sheegin lo' xalaal ama kalluun.",
         "ja": "ゼラチンの由来が不明です：ハラールの牛または魚と書かれていない限り、ヨーロッパでは豚のことが多いです。",
-        "ps": "جیلاتین چې سرچینه یې نه ده ښودل شوې: په اروپا کې اکثراً د خوګ وي، پرته له دې چې حلال غوا یا کب ووایي."
+        "ps": "جیلاتین چې سرچینه یې نه ده ښودل شوې: په اروپا کې اکثراً د خوګ وي، پرته له دې چې حلال غوا یا کب ووایي.",
+        "bn": "জেলাটিনের উৎস উল্লেখ নেই: হালাল গরু বা মাছ বলা না থাকলে উৎস যাচাই করুন।",
+        "hi": "जिलेटिन का स्रोत नहीं बताया गया है: हलाल गाय या मछली न लिखा हो तो स्रोत की जाँच करें।"
+      }
+    },
+    {
+      "id": "collagen",
+      "level": "doubtful",
+      "pattern": "\\b(?:collagen[a-z]*|collagene|kollagen[a-z]*|collageen[a-z]*|colageno|kolajen[a-z]*)\\b|\\u0643\\u0648\\u0644\\u0627\\u062c\\u064a\\u0646",
+      "explanation": {
+        "en": "Collagen of unstated origin: it may come from pork, cattle or fish.",
+        "fr": "Collagene d'origine non precisee : il peut provenir du porc, des bovins ou du poisson.",
+        "so": "Kolajenka aan la sheegin halka uu ka yimid: wuxuu ka imaan karaa doofaar, lo' ama kalluun."
       }
     },
     {
@@ -638,9 +739,20 @@
       }
     },
     {
+      "id": "animal-fat-hi",
+      "level": "doubtful",
+      "pattern": "(?<!सूअर की )(?<!सुअर की )(?:चरबी|चर्बी)",
+      "explanation": {
+        "en": "Fat of unstated origin.",
+        "fr": "Graisse dont l’origine n’est pas précisée.",
+        "so": "Baruur aan laga sheegin halka ay ka timid.",
+        "hi": "अज्ञात स्रोत की चरबी।"
+      }
+    },
+    {
       "id": "meat",
       "level": "doubtful",
-      "pattern": "\\b(poulet|dinde|boeuf|veau|agneau|mouton|canard|oies?|lapins?|cailles?|pintades?|chevreuils?|cerfs?|faisans?|gans|ganzen|eend|eenden|konijn(?:en)?|kwartels?|hert(?:en)?|viande|volaille|chicken|beef|turkey|lamb|mutton|veal|duck|meat|poultry|merguez|kebab|rinder\\w*|rindfleisch|vom rind|huhn|hahnchen|hendl|pute|truthahn|lamm|kalb\\w*|fleisch\\w*|gefluegel|geflugel|kip|kalkoen|rundvlees|vlees|gevogelte|tavuk|hindi|dana|sigir|kuzu|pollo|pavo|ternera|vacuno|carne|cordero|manzo|vitello|agnello|tacchino|hogget|viandes|volailles|sausages?|saucisses?|salchichas?|salsicc(?:e|ia)|boudins?|[a-z]*wurst[a-z]*|puten[a-z]*|puter|(?:truthahn|hahnchen|huhner|gefluegel|geflugel|rind|kalb|lamm|schaf|ziegen|enten|gans|ganse|hirsch|reh|pferde|wild)(?:fleisch|brust|keule|filet|schnitzel|hack|leber)[a-z]*|(?:kip|kippen|kalkoen|runder|rund|lams|kalfs|eenden)(?:vlees|filet|gehakt|borst|dij|spek)[a-z]*)\\b|(?<![ء-ي])(?:[وف]?(?:بال|كال|لل|ال|ب|ك|ل)|[وف])?لحم|لحوم|دجاج|سجق|نقانق|腊肉|臘肉|ديك رومي|دهون? حيواني|شحم|غوښ[هې]|牛肉|鶏肉|鸡肉|雞肉|羊肉|鴨肉|鸭肉|火鸡|火雞|チキン|ビーフ|(?<!魚肉)ソーセージ|香肠|香腸|닭고기|닭가슴살|소고기|쇠고기|양고기|오리고기|(?<!어육)소시지|ラム肉|マトン",
+      "pattern": "\\b(poulet|dinde|boeuf|veau|agneau|mouton|canard|oies?|oca|oche|lapins?|cailles?|pintades?|chevreuils?|cerfs?|faisans?|gans|(?<!\\bdem )(?<!\\bvom )(?<!\\bim )(?<!\\bbeim )(?<!\\bjedem )(?<!\\bzum )ganzen(?! (?:(?:weizen)?korn|mandeln|haselnussen|nussen|fruchten|stucken))|eend|eenden|konijn(?:en)?|kwartels?|hert(?:en)?|viande|volaille|chicken|beef|turkey|lamb|mutton|veal|duck|meat|poultry|merguez|kebab|rinder\\w*|rindfleisch|vom rind|huhn|hahnchen|hendl|pute|truthahn|lamm|kalb\\w*|fleisch\\w*|gefluegel|geflugel|kip|kalkoen|rundvlees|vlees|gevogelte|tavuk|hindi|dana|sigir|kuzu|pollo|pavo|ternera|vacuno|carne|cordero|manzo|vitello|agnello|tacchino|hogget|viandes|volailles|sausages?|saucisses?|salchichas?|salsicc(?:e|ia)|boudins?|[a-z]*wurst[a-z]*|puten[a-z]*|puter|(?:truthahn|hahnchen|huhner|gefluegel|geflugel|rind|kalb|lamm|schaf|ziegen|enten|gans|ganse|hirsch|reh|pferde|wild)(?:fleisch|brust|keule|filet|schnitzel|hack|leber)[a-z]*|(?:kip|kippen|kalkoen|runder|rund|lams|kalfs|eenden)(?:vlees|filet|gehakt|borst|dij|spek)[a-z]*)\\b|(?<![ء-ي])(?:[وف]?(?:بال|كال|لل|ال|ب|ك|ل)|[وف])?لحم|لحوم|دجاج|سجق|نقانق|腊肉|臘肉|ديك رومي|دهون? حيواني|شحم|غوښ[هې]|牛肉|鶏肉|鸡肉|雞肉|羊肉|鴨肉|鸭肉|火鸡|火雞|チキン|ビーフ|(?<!魚肉)ソーセージ|香肠|香腸|닭고기|닭가슴살|소고기|쇠고기|양고기|오리고기|(?<!어육)소시지|ラム肉|マトン",
       "explanation": {
         "en": "Contains meat: without halal certification, the slaughter is not guaranteed.",
         "fr": "Contient de la viande : sans certification halal, l’abattage n’est pas garanti.",
@@ -820,13 +932,23 @@
       "why": "Wine vinegar written with a hyphen or a space (\"Rotwein-Essig\", \"wijn-azijn\") is vinegar, not wine."
     },
     {
+      "id": "wine-vinegar-hi",
+      "pattern": "(?<![\\u0900-\\u0963\\u0971-\\u097F])(?:रेड |व्हाइट )?वाइन[- ](?:सिरका|विनेगर)(?![\\u0900-\\u0963\\u0971-\\u097F])",
+      "why": "Hindi wine vinegar (वाइन सिरका, वाइन विनेगर) is vinegar, not wine."
+    },
+    {
       "id": "vinegar-ps",
       "pattern": "سرکه(?:[|]?[یٔ])?(?:[^\\S\\n\\r]|[|])+شراب(?:[|]?ی)?(?:[^\\S\\n\\r]+(?:قرمز|سفید|سرخ)(?![\\u0621-\\u064a\\u066e-\\u06d3\\u06d5\\u06fa-\\u06ff]))?(?![\\u0621-\\u064a\\u066e-\\u06d3\\u06d5\\u06fa-\\u06ff])|(?<![\\u0600-\\u06ff])د[^\\S\\n\\r]+شرابو[^\\S\\n\\r]+سرک[هې]",
       "why": "Persian/Dari wine vinegar (سرکه شراب) and Pashto vinegar of wine (د شرابو سرکه): wine vinegar is permitted like خل النبيذ."
     },
     {
+      "id": "halal-collagen",
+      "pattern": "\\b(?:marine|fish) collagen\\w*\\b|\\bcollagene (?:marin|de poisson)\\b|\\bfischkollagen\\w*\\b",
+      "why": "Collagen explicitly identified as fish or marine-derived."
+    },
+    {
       "id": "halal-gelatin",
-      "pattern": "gelatine (de )?(boeuf|bovine) halal|gelatine de poisson|fish gelatine?|gelatine (bovine )?certifiee halal|(?<!non-)(?<!non )(?<!not )halal (beef |bovine )?gelatine?|rindergelatine halal|fischgelatine|جيلاتين\\s+(ال)?(بقري\\s+)?حلال|جيلاتين\\s+(ال)?سمك|جيلاتين\\s+(?:ال)?بقري?\\s+(?:ال)?حلال|(?:(?:beef|bovine|rinder) )?gelatine? \\((?:halal|halal beef|beef,? halal|bovine,? halal)\\)|gelatina de pescado|gelatina di pesce|visgelatine|balik jelatini?|(?:helal|halal) (?:sigir |dana )?jelatin\\w*|jelatin \\((?:helal|halal)[^)]{0,20}\\)|(?:marine|fish) collagen\\w*|collagene (?:marin|de poisson)|fischkollagen\\w*",
+      "pattern": "gelatine (de )?(boeuf|bovine) halal|gelatine de poisson|fish gelatine?|gelatine (bovine )?certifiee halal|(?<!non-)(?<!non )(?<!not )halal (beef |bovine )?gelatine?|rindergelatine halal|fischgelatine|جيلاتين\\s+(ال)?(بقري\\s+)?حلال|جيلاتين\\s+(ال)?سمك|جيلاتين\\s+(?:ال)?بقري?\\s+(?:ال)?حلال|(?:(?:beef|bovine|rinder) )?gelatine? \\((?:halal|halal beef|beef,? halal|bovine,? halal)\\)|gelatina de pescado|gelatina di pesce|visgelatine|balik jelatini?|(?:helal|halal) (?:sigir |dana )?jelatin\\w*|jelatin \\((?:helal|halal)[^)]{0,20}\\)",
       "why": "Gelatin with a stated halal source."
     },
     {
@@ -926,8 +1048,8 @@
     },
     {
       "id": "negation-ar",
-      "pattern": "(?:^|[\\s(\\[،؛,;:.\\-–—/|+*•·])(?:و?(?:لا[ \\t]*(?:يحتوي|تحتوي|يحتوى|تحتوى)[ \\t]*(?:على|علي)|خال(?:ي(?:ة)?|ى|\u064d)?[ \\t]*من|بدون(?=[ \\t])|يخلو[ \\t]*من)|ولا(?=[ \\t]))[ \\t]*(?:(?:أي|اي|أية|اية|إضافة|اضافة)[ \\t]+)?(?!(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|(?:أو|او|أي|اي|أية|اية|إضافة|اضافة|بدون)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))[ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]+(?:[ \\t]+(?!(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|(?:أو|او|أي|اي|أية|اية|إضافة|اضافة|بدون)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ])|(?:ال|لل|بال)?(?:نب[يی]ذ|خمر[ةه]?|خمور|ب[يی]ر[ةه]|جع[ةه]|روم|رم|عرق|و[يی]س[كک][يی]|ود[كک]ا|فودكا|كونياك|براندي|شمبانيا|شامبانيا|ليكيور|ليكو?ي?ور|تكيلا|ميرين|ساكي|بيكون|جامبون|جيلاتين|جلاتين|كالفادوس|[أا]ماريتو|دم|دماء)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))[ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]+)?(?:[ \\t]+(?:أو|او)[ \\t]+(?:(?:أي|اي|أية|اية|إضافة|اضافة)[ \\t]+)?(?!(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|(?:أو|او|أي|اي|أية|اية|إضافة|اضافة|بدون)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))[ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]+(?:[ \\t]+(?!(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|(?:أو|او|أي|اي|أية|اية|إضافة|اضافة|بدون)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ])|(?:ال|لل|بال)?(?:نب[يی]ذ|خمر[ةه]?|خمور|ب[يی]ر[ةه]|جع[ةه]|روم|رم|عرق|و[يی]س[كک][يی]|ود[كک]ا|فودكا|كونياك|براندي|شمبانيا|شامبانيا|ليكيور|ليكو?ي?ور|تكيلا|ميرين|ساكي|بيكون|جامبون|جيلاتين|جلاتين|كالفادوس|[أا]ماريتو|دم|دماء)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))[ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]+)?){0,8}(?=[ \\t]*(?:$|[^ \\tء-غف-يٮ-ۓەۺ-ۿݐ-ݿ])|[ \\t]+(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|[ \\t]+(?:أو|او)[ \\t]+بدون(?=[ \\t]))",
-      "why": "Arabic \"contains no pork\", \"alcohol-free\", \"without\" (and \"nor\", ولا): the negation erases only a short object of one or two Arabic words (optionally after أي \"any\"), and up to eight more such objects joined by أو \"or\". The words must be on the same line (spaces and tabs only, so a one-word claim such as \"خالي من الغلوتين\" never swallows the first ingredient of the next line), أو and أي are never objects themselves (no exponential backtracking), بدون is never an object either (a run of \"بدون أو بدون\" stays linear; \"بدون كحول أو بدون جيلاتين\" ends the first object before أو بدون), and an alcoholic drink, blood, bacon, ham or gelatin is never taken as the second word of an object (\"بدون كحول نبيذ\" keeps the wine). The object must be followed by the end, a character that is not an Arabic letter, or a word that adds an ingredient: any word starting with و (and) except ويسكي and ودكا (whisky, vodka), مع (with), لكن (but), بل, ثم, يحتوي/تحتوي (contains), يضم/يتضمن (includes). So \"بدون مواد حافظة وجيلاتين خنزير\" still reports the pork gelatin and \"لا يحتوي على لحوم سوى لحم الخنزير\" (no meat other than pork) is not erased."
+      "pattern": "(?:^|[\\s(\\[،؛,;:.\\-–—/|+*•·])(?:و?(?:لا[ \\t]*(?:(?:يحتوي|تحتوي|يحتوى|تحتوى)(?:[ \\t]+(?:هذا|هذه|المنتج|منتجنا|منتجاتنا|الصلصة|الحلوى|أبدا|ابدا|مطلقا|البتة|اطلاقا|نهائيا)){0,2}[ \\t]*(?:على|علي)|(?:يوجد|توجد))|خال(?:ي(?:ة)?|ى|ٍ)?[ \\t]*من|بدون(?=[ \\t])|يخلو[ \\t]*من)|ولا(?=[ \\t]))[ \\t]*(?:(?:أي|اي|أية|اية|إضافة|اضافة)[ \\t]+)?(?!(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|(?:أو|او|أي|اي|أية|اية|إضافة|اضافة|بدون)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))(?!(?:[إأآا]لا|سو[ىيی]|غ[يی]ر|عدا|ماعدا|ب[اإ]ستثناء|بخلاف|فقط|خلا|حاشا|بدل|بد[يی]ل|بدائل|مث[يی]?ل|سيما|عادة|غالبا|أحيانا|احيانا|دائما|دوما|بالضرورة)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))[ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]+(?:[ \\t]+(?!(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$)|(?:[إأآا]لا|سو[ىيی]|غ[يی]ر|عدا|ماعدا|ب[اإ]ستثناء|بخلاف|فقط|خلا|حاشا|بدل|بد[يی]ل|بدائل|مث[يی]?ل|سيما|عادة|غالبا|أحيانا|احيانا|دائما|دوما|بالضرورة)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))|(?:أو|او|أي|اي|أية|اية|إضافة|اضافة|بدون)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ])|(?:ال|لل|بال)?(?:نب[يی]ذ|خمر[ةه]?|خمور|ب[يی]ر[ةه]|جع[ةه]|روم|رم|عرق|و[يی]س[كک][يی]|ود[كک]ا|فودكا|كونياك|براندي|شمبانيا|شامبانيا|ليكيور|ليكو?ي?ور|تكيلا|ميرين|ساكي|بيكون|جامبون|جيلاتين|جلاتين|كالفادوس|[أا]ماريتو|دم|دماء)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))[ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]+)?(?:[ \\t]+(?:أو|او)[ \\t]+(?:(?:أي|اي|أية|اية|إضافة|اضافة)[ \\t]+)?(?!(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|(?:أو|او|أي|اي|أية|اية|إضافة|اضافة|بدون)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))[ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]+(?:[ \\t]+(?!(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|(?:أو|او|أي|اي|أية|اية|إضافة|اضافة|بدون)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ])|(?:ال|لل|بال)?(?:نب[يی]ذ|خمر[ةه]?|خمور|ب[يی]ر[ةه]|جع[ةه]|روم|رم|عرق|و[يی]س[كک][يی]|ود[كک]ا|فودكا|كونياك|براندي|شمبانيا|شامبانيا|ليكيور|ليكو?ي?ور|تكيلا|ميرين|ساكي|بيكون|جامبون|جيلاتين|جلاتين|كالفادوس|[أا]ماريتو|دم|دماء)(?![ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]))[ء-غف-يٮ-ۓەۺ-ۿݐ-ݿ]+)?){0,8}(?=[ \\t]*(?:$|[^ \\tء-غف-يٮ-ۓەۺ-ۿݐ-ݿ])|[ \\t]+(?:و(?![يی]س[كک][يی]|د[كک]ا)|مع(?:\\s|$)|لكن|بل(?:\\s|$)|يحتوي|تحتوي|يحتوى|تحتوى|يضم|يتضمن|ثم(?:\\s|$))|[ \\t]+في(?=[ \\t])|[ \\t]+(?:أو|او)[ \\t]+بدون(?=[ \\t]))",
+      "why": "Arabic \"contains no pork\", \"alcohol-free\", \"without\" (and \"nor\", ولا); \"there is no\", لا يوجد). لا يوجد is a negation too. Between يحتوي/تحتوي and على only a subject or an unconditional adverb may stand: هذا، هذه، المنتج، منتجنا، منتجاتنا، الصلصة، الحلوى، أبدا، مطلقا، البتة، إطلاقا، نهائيا (لا تحتوي منتجاتنا على دهن الخنزير). Any other word there ends the match, so a subject that itself names the forbidden thing keeps it (لا يحتوي لحم الخنزير على غلوتين، لا تحتوي البيرة على غلوتين), and so does a second يحتوي (لا يحتوي سكر ويحتوي على نبيذ). An exceptive, comparative or hedge word may open neither the first nor the second object word (إلا/ألا, سوى/سوي, غير, عدا, ماعدا, باستثناء/بإستثناء, بخلاف, فقط, خلا, حاشا, بدل, بديل, بدائل, مثيل, سيما, عادة, غالبا, أحيانا, دائما, دوما, بالضرورة), in every spelling a label uses, so لا يحتوي إلا على لحم خنزير stays a pork claim and لا يوجد بديل للكحول stays doubtful. An exceptive that follows the object keeps the claim too (لا يحتوي على الخنزير إلا في الحشوة, بدون نبيذ إلا في الصلصة, ولا سيما الخنزير), and في ends the object so that لا يوجد دهن الخنزير أو إضافات في أي من منتجاتنا erases the claim and not the rest of the sentence. في ends the object, so لا يوجد دهن الخنزير أو إضافات في أي من منتجاتنا erases the claim and not the rest of the sentence. A standalone و still ends the negation (بدون بيض و لحم خنزير مقدد keeps the bacon): the negation erases only a short object of one or two Arabic words (optionally after أي \"any\"), and up to eight more such objects joined by أو \"or\". The words must be on the same line (spaces and tabs only, so a one-word claim such as \"خالي من الغلوتين\" never swallows the first ingredient of the next line), أو and أي are never objects themselves (no exponential backtracking), بدون is never an object either (a run of \"بدون أو بدون\" stays linear; \"بدون كحول أو بدون جيلاتين\" ends the first object before أو بدون), and an alcoholic drink, blood, bacon, ham or gelatin is never taken as the second word of an object (\"بدون كحول نبيذ\" keeps the wine). The object must be followed by the end, a character that is not an Arabic letter, or a word that adds an ingredient: any word starting with و (and) except ويسكي and ودكا (whisky, vodka), مع (with), لكن (but), بل, ثم, يحتوي/تحتوي (contains), يضم/يتضمن (includes). So \"بدون مواد حافظة وجيلاتين خنزير\" still reports the pork gelatin and \"لا يحتوي على لحوم سوى لحم الخنزير\" (no meat other than pork) is not erased."
     },
     {
       "id": "meat-free",
@@ -948,6 +1070,11 @@
       "id": "plant-gelatin",
       "pattern": "\\b(?:gelatine?|gelatina)s? (?:a base d'algues|vegetales?|from seaweed|vegan\\w*)|\\bvegan\\w* gelatine?|\\bgelatine?[- ]?(?:free|frei|fri)\\b(?![- ]range)|gelatinfri|gelatinefrei|植物性ゼラチン",
       "why": "Plant \"gelatins\" and gelatin-free statements."
+    },
+    {
+      "id": "cocoa-cream-filling",
+      "pattern": "\\bfourre(?:e|s|es)? a la creme de cacao\\b|\\bbiscuits?(?: (?!imbib|arros|punch|parfum|aromatis|flamb|macer|trempe|infus)[a-z]+){0,3} a la creme de cacao\\b",
+      "why": "On biscuits, \"à la crème de cacao\" names a cocoa cream filling, not the liqueur. The liqueur itself (liqueur crème de cacao, crème de cacao alone) stays haram."
     },
     {
       "id": "spirit-vinegar",
@@ -1013,6 +1140,10 @@
   "flavourings": [
     {
       "pattern": "\\baromes? (?:naturels? )?(?:de |d.)?(rhum|vin|cognac|whisky|biere|liqueur|kirsch|amaretto|calvados|grand marnier)\\b",
+      "group": 1
+    },
+    {
+      "pattern": "\\b(?=[a-z]*arom)((?:[a-z]*(?:birn(?:en?)?|kirsch(?:en)?|pflaumen|beer(?:en)?|obst|apfel|aepfel|williams|weichsel|trester|quitten|mirabellen|marillen|aprikosen|zwetsch[gk]?en|kriecherl|ringlotten|dirndl|kletzen|quetschen|zibarten|sanddorn|ebereschen|bananen|dattel|treber|schlehen|enzian|holunder|holler|hagebutten|wacholder|zirben|ribisel|pfirsich|feigen|ingwer|orangen|zitronen|rhabarber|topinambur|mispel|speierling|frucht|korn|getreide|weizen|roggen|kartoffel|trauben|hefe|wein|bier|(?<!ge)nuss)(?:edel|fein)?|edel|fein)(?<!wein)brand|[a-z]*(?:birn(?:en?)?|kirsch(?:en)?|pflaumen|beer(?:en)?|obst|apfel|aepfel|williams|weichsel|trester|quitten|mirabellen|marillen|aprikosen|zwetsch[gk]?en|kriecherl|ringlotten|dirndl|kletzen|quetschen|zibarten|sanddorn|ebereschen|bananen|dattel|treber|schlehen|enzian|holunder|holler|hagebutten|wacholder|zirben|ribisel|pfirsich|feigen|ingwer|orangen|zitronen|rhabarber|topinambur|mispel|speierling|frucht|(?<!ge)nuss)geist)arom(?:a|en)\\b",
       "group": 1
     },
     {
@@ -1635,7 +1766,7 @@
     {
       "id": "meat-flavour",
       "replace": " arome_viande_{0} ",
-      "pattern": "\\b(bacon|ham|chicken|beef|pork|meat|poulet|boeuf|viande|porc)[ -](?:flavou?r(?:ed|ing|ings)?|seasoning|aroma|taste)\\b|\\barome (?:de |d')?(bacon|jambon|poulet|boeuf|viande|porc)\\b",
+      "pattern": "\\b(bacon|ham|chicken|beef|pork|meat|poulet|boeuf|viande|porc)[ -](?:flavou?r(?:ed|ing|ings)?|seasoning|aroma|taste)\\b|\\barome (?:de |d')?(bacon|jambon|poulet|boeuf|viande|porc)\\b|\\b(?:(?:tempero|condimento)(?: preparado)? )?(?:aromas?|sabor|saborizante)(?: (?:de|di|a|natural de))? (jamon|bacon|presunto|prosciutto)\\b",
       "why": "Meat flavourings are usually made without meat, but can contain some."
     },
     {
